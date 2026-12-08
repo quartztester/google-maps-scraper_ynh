@@ -65,13 +65,13 @@ chmod 0640 "/etc/nginx/conf.d/$domain.d/$app.conf"
 #=================================================
 ynh_script_progression "Starting services..."
 
-systemctl enable "$app.service" >/dev/null
+systemctl enable "$app.service" --quiet >/dev/null
 ynh_systemctl --service="$app" --action="start" --log_path="/var/log/$app/$app.log"
 
 systemctl reload nginx
 
-ynh_script_progression "Restore of $app completed"
-
 #=================================================
 # END OF SCRIPT
 #=================================================
+
+ynh_script_progression "Restore of $app completed"

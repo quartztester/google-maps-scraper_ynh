@@ -46,6 +46,8 @@ ram.runtime = "1G"
     sha256 = "af573eeab19b174e8a70a5c804b80f191681b2c9d01c96706691af6567926062"
     extract = false
     rename = "gmaps"
+    autoupdate.strategy = "latest_github_release"
+    autoupdate.asset = 'google_maps_scraper-.*-linux-amd64$'
 
     [resources.system_user]
 

@@ -1,10 +1,12 @@
-Le scrapeur s'exécute avec le Chromium headless installé pendant l'installation ; vérifiez que le service tourne : `systemctl status $app`.
+L'interface web et l'API utilisent des URLs absolues en dur : l'application doit être installée à la racine de son domaine (chemin `/`).
 
-L'interface web et l'API utilisent des URLs absolues : l'app doit etre installee a la racine de son domaine (chemin `/`).
+L'application n'a pas de connexion propre : l'accès est contrôlé par la permission YunoHost sur l'URL de l'app (par défaut, tous les utilisateurs YunoHost). Toute personne autorisée via le SSO peut créer des jobs d'extraction et télécharger les résultats — accordez l'accès avec prudence.
 
-L'application n'a pas de connexion propre : l'accès est géré par la permission YunoHost sur son URL. Les journaux sont dans `/var/log/$app/$app.log`, les résultats dans `/home/yunohost.app/$app/webdata/`.
+Les options d'extraction (langue, zoom, profondeur) se règlent par job dans l'interface web ou l'API, pas dans les paramètres de l'app.
 
-En cas d'erreurs de navigateur pendant les jobs, relancez l'installation de Chromium :
+Les journaux sont dans `/var/log/$app/$app.log`. La base de données des jobs et les résultats CSV se trouvent dans `/home/yunohost.app/$app/webdata/`.
+
+Si les jobs échouent avec des erreurs de navigateur, la build Chromium peut être réinstallée :
 
 ```bash
 sudo -u $app env PLAYWRIGHT_INSTALL_ONLY=1 \
